@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: innovative-radha-74789b675f-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-dda952-coll-9af932a55fd142098dd79e0668c6971a/ # e.g. /infallible-naveen-... innovative-radha-74789b675f/
+  scaleTargetRef:
+    name: innovative-radha-74789b675f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: innovative-radha-74789b675f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

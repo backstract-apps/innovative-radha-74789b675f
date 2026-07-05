@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: innovative-radha-74789b675f-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: innovative-radha-74789b675f
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
